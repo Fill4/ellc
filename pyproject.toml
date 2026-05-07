@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ellc"
+version = "1.8.12"
+authors = [
+    { name = "Pierre Maxted", email = "p.maxted@keele.ac.uk" }
+]
+description = "Light curve model for eclipsing binary stars and transiting exoplanets"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE.txt"]
+readme = "README.txt"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Programming Language :: Python",
+    "Programming Language :: Fortran",
+]
+
+requires-python = ">=3.9"
+dependencies = [
+    "numpy >= 1.10.0",
+    "astropy >= 1.1.1",
+    "scipy",
+    "emcee",
+    "corner",
+    "matplotlib",
+]
+
+[project.scripts]
+ellc_emcee = "ellc.ellc_emcee:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["ellc*"]
+
+[tool.setuptools.package-data]
+ellc = ["data/*", "doc/*", "examples/*", "*.so"]
